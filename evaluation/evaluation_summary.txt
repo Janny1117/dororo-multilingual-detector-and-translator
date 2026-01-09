@@ -1,0 +1,70 @@
+Model Evaluation Summary
+======================================================================
+
+Test Data: C:\Users\User\Downloads\NLP project\model\test_data\test_data.csv
+Number of Samples: 2200
+
+Naive Bayes Model
+----------------------------------------------------------------------
+Accuracy: 0.8850
+              precision    recall  f1-score   support
+
+      Arabic       0.35      1.00      0.52       100
+     Chinese       1.00      0.02      0.04       100
+       Dutch       0.99      0.97      0.98       100
+     English       0.68      1.00      0.81       100
+    Estonian       0.99      0.98      0.98       100
+      French       0.94      0.99      0.97       100
+       Hindi       1.00      0.97      0.98       100
+  Indonesian       1.00      0.98      0.99       100
+    Japanese       1.00      0.03      0.06       100
+      Korean       1.00      0.96      0.98       100
+       Latin       1.00      0.94      0.97       100
+     Persian       1.00      0.98      0.99       100
+   Portugese       0.99      0.96      0.97       100
+      Pushto       1.00      0.96      0.98       100
+    Romanian       0.99      0.98      0.98       100
+     Russian       1.00      0.99      0.99       100
+     Spanish       0.96      0.99      0.98       100
+     Swedish       0.98      1.00      0.99       100
+       Tamil       1.00      0.99      0.99       100
+        Thai       1.00      0.82      0.90       100
+     Turkish       0.99      0.99      0.99       100
+        Urdu       1.00      0.97      0.98       100
+
+    accuracy                           0.89      2200
+   macro avg       0.95      0.88      0.87      2200
+weighted avg       0.95      0.89      0.87      2200
+
+
+Logistic Regression Model
+----------------------------------------------------------------------
+Accuracy: 0.9141
+              precision    recall  f1-score   support
+
+      Arabic       1.00      0.99      0.99       100
+     Chinese       0.42      0.08      0.13       100
+       Dutch       1.00      0.96      0.98       100
+     English       0.82      0.98      0.89       100
+    Estonian       0.99      0.95      0.97       100
+      French       0.94      0.98      0.96       100
+       Hindi       1.00      0.97      0.98       100
+  Indonesian       1.00      0.95      0.97       100
+    Japanese       0.41      0.97      0.57       100
+      Korean       1.00      0.94      0.97       100
+       Latin       0.98      0.92      0.95       100
+     Persian       1.00      0.96      0.98       100
+   Portugese       0.96      0.97      0.97       100
+      Pushto       1.00      0.95      0.97       100
+    Romanian       1.00      0.98      0.99       100
+     Russian       1.00      0.97      0.98       100
+     Spanish       0.99      0.96      0.97       100
+     Swedish       1.00      0.99      0.99       100
+       Tamil       1.00      0.97      0.98       100
+        Thai       1.00      0.73      0.84       100
+     Turkish       0.99      0.98      0.98       100
+        Urdu       1.00      0.96      0.98       100
+
+    accuracy                           0.91      2200
+   macro avg       0.93      0.91      0.91      2200
+weighted avg       0.93      0.91      0.91      2200

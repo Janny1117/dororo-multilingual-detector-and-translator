@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multilingual Detection & Translation System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f7f7f7;
+            color: #1f2937;
+        }
+
+        .header {
+            background: #1f2937;
+            color: white;
+            padding: 1.25rem 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .tab {
+            padding: 0.75rem 1.5rem;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        .tab:hover {
+            color: white;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .tab.active {
+            color: white;
+            border-bottom-color: #3b82f6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: #6b7280;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #374151;
+            font-size: 0.95rem;
+        }
+
+        textarea, select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: border-color 0.2s;
+            background: white;
+        }
+
+        textarea {
+            min-height: 200px;
+            resize: vertical;
+        }
+
+        textarea:focus, select:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .btn {
+            background: #3b82f6;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        .btn:hover:not(:disabled) {
+            background: #2563eb;
+        }
+
+        .btn:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            display: none;
+            color: #6b7280;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 3px solid #f3f4f6;
+            border-top: 3px solid #3b82f6;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #dc2626;
+            padding: 0.875rem;
+            border-radius: 6px;
+            margin-top: 1rem;
+            display: none;
+            font-size: 0.9rem;
+        }
+
+        .error.show {
+            display: block;
+        }
+
+        .result-text {
+            color: #374151;
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">Multilingual Detection & Translation System</div>
+            <div class="tabs">
+                <a href="/text-translation" class="tab active">Text Translation</a>
+                <a href="/pdf-translation" class="tab">PDF Translation</a>
+                <a href="/chatbot" class="tab">Information Chatbot</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="title">Text Translation</div>
+        <div class="subtitle">Paste your text and translate it instantly to any supported language.</div>
+        
+        <div class="card">
+            <form id="translateForm">
+                <div class="form-group">
+                    <label for="inputText">Text Input</label>
+                    <textarea id="inputText" placeholder="Paste any text here..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="targetLang">Translate to</label>
+                    <select id="targetLang">
+                        {% for lang in languages %}
+                        <option value="{{ lang }}">{{ lang }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <button type="submit" class="btn" id="translateBtn">Translate</button>
+            </form>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Translating...</p>
+            </div>
+
+            <div class="error" id="error"></div>
+        </div>
+
+        <div class="card" id="resultCard" style="display: none;">
+            <div class="form-group">
+                <label>Translated Text</label>
+                <div class="result-text" id="translatedText"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('translateForm');
+        const inputText = document.getElementById('inputText');
+        const targetLang = document.getElementById('targetLang');
+        const translateBtn = document.getElementById('translateBtn');
+        const loading = document.getElementById('loading');
+        const error = document.getElementById('error');
+        const resultCard = document.getElementById('resultCard');
+        const translatedText = document.getElementById('translatedText');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const text = inputText.value.trim();
+            
+            if (!text || text.length < 10) {
+                showError('Please enter at least 10 characters');
+                return;
+            }
+
+            loading.classList.add('show');
+            error.classList.remove('show');
+            resultCard.style.display = 'none';
+            translateBtn.disabled = true;
+
+            try {
+                const response = await fetch('/api/translate-text', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        text: text,
+                        target_lang: targetLang.value
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    translatedText.textContent = data.translated_text;
+                    resultCard.style.display = 'block';
+                } else {
+                    showError(data.error || 'Translation failed');
+                }
+            } catch (err) {
+                showError('Network error. Please try again.');
+            } finally {
+                loading.classList.remove('show');
+                translateBtn.disabled = false;
+            }
+        });
+
+        function showError(message) {
+            error.textContent = message;
+            error.classList.add('show');
+        }
+    </script>
+</body>
+</html>
